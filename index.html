@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotmail Token Renewer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Hotmail Token Renewer</h1>
+
+    <div class="container">
+        <label for="accountInput">Nhập danh sách tài khoản (Email|Pass|Token|ClientId|Date):</label>
+        <textarea id="accountInput"
+            placeholder="AlfredoRoss245@hotmail.com|JAFCFtxhtah|Refresh_Token|Client_Id|11/01/2026..."></textarea>
+
+        <div style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+            <label>Nơi lưu file:</label>
+            <input type="text" id="outputDirDisplay" readonly
+                style="flex-grow: 1; padding: 5px; background: #eee; border: 1px solid #ccc; border-radius: 4px;">
+            <button id="btnChooseDir" style="background-color: #6c757d; padding: 5px 10px;">Chọn Thư mục</button>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn">Bắt đầu Gia hạn</button>
+            <button id="stopBtn" disabled>Dừng</button>
+            <button id="clearBtn">Xóa Log</button>
+        </div>
+
+        <div class="controls" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <label for="dateColumnIndex">Vị trí cột Date (bắt đầu từ 1):</label>
+                <input type="number" id="dateColumnIndex" value="5" style="width: 50px; padding: 5px;">
+                <label for="dateFormat">Định dạng:</label>
+                <select id="dateFormat" style="padding: 5px;">
+                    <option value="dm">dd/mm/yy</option>
+                    <option value="md">mm/dd/yy</option>
+                </select>
+                <button id="checkExpireBtn" style="background-color: #17a2b8;">Kiểm tra hết hạn (90 ngày)</button>
+                <button id="saveExpireBtn" style="background-color: #fd7e14;">Lưu TK sắp hết hạn (< 5 ngày)</button>
+                        <button id="exportDaysBtn"
+                            style="background-color: #6f42c1; color: white; border: none; border-radius: 5px; padding: 10px 20px; cursor: pointer;">Xuất
+                            hạn dùng (Email|Ngày)</button>
+                        <button id="btnOpenSuccess" style="background-color: #28a745;">Mở Success</button>
+                        <button id="btnOpenError" style="background-color: #dc3545;">Mở Error</button>
+            </div>
+        </div>
+
+        <div class="stats">
+            Tổng: <span id="totalCount">0</span> |
+            Thành công: <span id="successCount" style="color:green">0</span> |
+            Thất bại: <span id="failCount" style="color:red">0</span>
+        </div>
+
+        <div id="expiryTableContainer" style="margin-top: 15px; display: none;">
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; flex-wrap: wrap; gap: 10px;">
+                <h3 style="margin: 0;">Danh sách hạn dùng:</h3>
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <label for="filterTableSelect">Lọc:</label>
+                    <select id="filterTableSelect" style="padding: 2px 5px;">
+                        <option value="all">Tất cả</option>
+                        <option value="expired">Đã hết hạn</option>
+                        <option value="5">Hạn <= 5 ngày</option>
+                        <option value="10">Hạn <= 10 ngày</option>
+                        <option value="20">Hạn <= 20 ngày</option>
+                    </select>
+                    <button id="btnFilterTable"
+                        style="background-color: #007bff; color: white; border: none; border-radius: 3px; padding: 2px 10px; font-size: 12px; cursor: pointer;">Lọc</button>
+                    <button id="hideTableBtn" style="background-color: #6c757d; padding: 2px 10px; font-size: 12px;">Ẩn
+                        bảng</button>
+                </div>
+            </div>
+            <div style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px;">
+                <table id="expiryTable" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8f9fa; position: sticky; top: 0; border-bottom: 2px solid #dee2e6;">
+                            <th style="padding: 8px; text-align: left; border-right: 1px solid #dee2e6;">Email</th>
+                            <th style="padding: 8px; text-align: left;">Hạn dùng còn lại</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expiryTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="logArea" class="status-log"></div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
